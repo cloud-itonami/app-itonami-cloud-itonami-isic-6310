@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6310
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.aidatacenter6310.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6310")
+  (:iri-base "https://itonami.cloud/ns/ai-datacenter-6310#")
+
+  (class :ai-datacenter-6310/GpuAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:ai-datacenter-6310/DomainGovernedArtifact])
+    (:primary-key :ai-datacenter-6310/assetId)
+    (:required [:ai-datacenter-6310/assetId :ai-datacenter-6310/vendorName :ai-datacenter-6310/serialNumber :ai-datacenter-6310/acquisitionCost :ai-datacenter-6310/commissioningDate :ai-datacenter-6310/operationalStatus :ai-datacenter-6310/agreementId :ai-datacenter-6310/vendorId])
+    (:invariant "approvalStatus must be 'draft' or 'pending-review' until a human operator explicitly transitions it to 'approved'.")
+    (:meaning "Enforces that no procurement order is silently sent or accepted; every RFQ draft requires explicit human approval before transmission."))
+
+  (class :ai-datacenter-6310/ProcurementOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:ai-datacenter-6310/DomainGovernedArtifact])
+    (:primary-key :ai-datacenter-6310/orderId)
+    (:required [:ai-datacenter-6310/orderId :ai-datacenter-6310/rfqReference :ai-datacenter-6310/vendorId :ai-datacenter-6310/totalAmount :ai-datacenter-6310/approvalStatus :ai-datacenter-6310/decisionId])
+    (:invariant "verificationStatus is set by external authorities only; no internal action may set it to 'verified' without an external document reference.")
+    (:meaning "Encodes the principle that the repository records tax and compliance evidence but never self-certifies tax eligibility or guarantees return."))
+
+  (class :ai-datacenter-6310/VendorRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:ai-datacenter-6310/DomainGovernedArtifact])
+    (:primary-key :ai-datacenter-6310/vendorId)
+    (:required [:ai-datacenter-6310/vendorId :ai-datacenter-6310/legalEntityName :ai-datacenter-6310/jurisdictionCode :ai-datacenter-6310/supplyChainGateStatus :ai-datacenter-6310/certificationExpiry :ai-datacenter-6310/isApproved :ai-datacenter-6310/orderId])
+    (:invariant "supplyChainGateStatus must be 'cleared' before a vendor can be selected in any procurement order targeting that jurisdiction.")
+    (:meaning "Gates vendor qualification across JPN, USA, mainland China, Hong Kong SAR and EU jurisdictions based on supply-chain compliance."))
+
+  (class :ai-datacenter-6310/TaxComplianceEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:ai-datacenter-6310/DomainGovernedArtifact])
+    (:primary-key :ai-datacenter-6310/evidenceId)
+    (:required [:ai-datacenter-6310/evidenceId :ai-datacenter-6310/jurisdictionCode :ai-datacenter-6310/documentType :ai-datacenter-6310/issuedAt :ai-datacenter-6310/verificationStatus :ai-datacenter-6310/relatedAssetId :ai-datacenter-6310/assetId])
+    (:invariant "fairnessScore and policyCheckResult are recorded in the audit ledger but raw personal data fields are never persisted in governor decision r")
+    (:meaning "Ensures that policy-governor decisions and HR-LLM advisor outputs disclose only the minimum necessary information for the stated purpose."))
+
+  (class :ai-datacenter-6310/ComputeServiceAgreement
+    (:extends [:kotoba/Resource])
+    (:implements [:ai-datacenter-6310/DomainGovernedArtifact])
+    (:primary-key :ai-datacenter-6310/agreementId)
+    (:required [:ai-datacenter-6310/agreementId :ai-datacenter-6310/hostingScheduleRef :ai-datacenter-6310/serviceLevelTier :ai-datacenter-6310/settlementPeriod :ai-datacenter-6310/effectiveDate :ai-datacenter-6310/isActive])
+    (:invariant "settlementPeriod must correspond to a completed operational window before any settlement calculation is triggered.")
+    (:meaning "Ties compute-service agreements to realised-period settlement windows, ensuring billing aligns with actual operational periods rather than p"))
+
+  (class :ai-datacenter-6310/PolicyGovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:ai-datacenter-6310/DomainGovernedArtifact])
+    (:primary-key :ai-datacenter-6310/decisionId)
+    (:required [:ai-datacenter-6310/decisionId :ai-datacenter-6310/actorIdentity :ai-datacenter-6310/policyCheckResult :ai-datacenter-6310/fairnessScore :ai-datacenter-6310/evaluatedAt :ai-datacenter-6310/requiresHumanReview])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only audit record of a policy-governor evaluation covering RBAC, purpose-limitation, fairness and minimal-disclosure checks."))
+
+  (relation :ai-datacenter-6310/procurementOrderTargetsVendor
+    (:from :ai-datacenter-6310/ProcurementOrder)
+    (:to :ai-datacenter-6310/VendorRegistryEntry)
+    (:foreign-key :ai-datacenter-6310/orderId))
+
+  (relation :ai-datacenter-6310/gpuAssetHasTaxEvidence
+    (:from :ai-datacenter-6310/GpuAsset)
+    (:to :ai-datacenter-6310/TaxComplianceEvidence)
+    (:foreign-key :ai-datacenter-6310/assetId))
+
+  (relation :ai-datacenter-6310/computeServiceCoversGpuAssets
+    (:from :ai-datacenter-6310/ComputeServiceAgreement)
+    (:to :ai-datacenter-6310/GpuAsset)
+    (:foreign-key :ai-datacenter-6310/agreementId))
+
+  (relation :ai-datacenter-6310/policyGovernorDecisionGovernsProcurement
+    (:from :ai-datacenter-6310/PolicyGovernorDecision)
+    (:to :ai-datacenter-6310/ProcurementOrder)
+    (:foreign-key :ai-datacenter-6310/decisionId))
+
+  (relation :ai-datacenter-6310/vendorRegistryEntrySuppliesGpuAsset
+    (:from :ai-datacenter-6310/VendorRegistryEntry)
+    (:to :ai-datacenter-6310/GpuAsset)
+    (:foreign-key :ai-datacenter-6310/vendorId))
+
+  (action :ai-datacenter-6310/generate-rfq-draft
+    (:target :ai-datacenter-6310/ProcurementOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates an approval-required procurement order draft from a vendor selection and item specification. Never silently sends or accepts the inquiry."))
+
+  (action :ai-datacenter-6310/approve-procurement-order
+    (:target :ai-datacenter-6310/ProcurementOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a pending-review procurement order to approved status after human operator review and policy-governor clearance."))
+
+  (action :ai-datacenter-6310/record-commissioning-event
+    (:target :ai-datacenter-6310/GpuAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs the commissioning date and transitions the GPU asset lifecycle state to commissioned, enabling compute-service activation."))
+
+  (action :ai-datacenter-6310/verify-tax-evidence
+    (:target :ai-datacenter-6310/TaxComplianceEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an external tax or compliance document as verified against the applicable jurisdiction, recording but never self-certifying eligibility."))
+
+  (action :ai-datacenter-6310/escalate-governor-decision
+    (:target :ai-datacenter-6310/PolicyGovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a policy-governor decision for mandatory human review when fairness, purpose-limitation or minimal-disclosure checks fail."))
+
+  (action :ai-datacenter-6310/activate-compute-agreement
+    (:target :ai-datacenter-6310/ComputeServiceAgreement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the compute service agreement to active status, linking commissioned GPU assets to the hosting and settlement schedule."))
+
+)
