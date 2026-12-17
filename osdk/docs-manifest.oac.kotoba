@@ -1,0 +1,198 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-isic-6310
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.isic6310.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6310")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 31)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "CODE_OF_CONDUCT.md")
+    (:md/role :doc)
+    (:md/bytes 674)
+    (:md/sha256 "32bc1c95552fbc0b3970cf3b600269a4c2eb0fe79abecb374d953357b8c58e27"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 799)
+    (:md/sha256 "620c3c7298f7a495df4dde7251768b37bcb3556d843b30aa691abcaed8c8b79a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "GOVERNANCE.md")
+    (:md/role :doc)
+    (:md/bytes 1086)
+    (:md/sha256 "cfdfa9f2bef07534a0fed81a7e1f6076ff10a50a18e72a54db9b3d470c16e87a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 14521)
+    (:md/sha256 "73deb6a696fe15f1eb6fcb95bc4a3649616d42909b0d4a8b393d48f6407232a4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1074)
+    (:md/sha256 "6034f84cd9e7abe3058182ea37cd401fb77c1f3d7731ad40d3d576520cd42221"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 6817)
+    (:md/sha256 "6d1821ee2975f56e9c339041660a51391719924c08215105fad3abe4b1b2ec2c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/DESIGN.md")
+    (:md/role :doc)
+    (:md/bytes 10287)
+    (:md/sha256 "1e9fa5c6f262b9d51a323e1a9a10d07158d696c8286143700d59eefdfdcfb944"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 10151)
+    (:md/sha256 "44adfd6557e83f3ff95281f44884388b5555ccbcc71730926444f3e79ebbe64d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "docs/adr/0002-backend-seams.md")
+    (:md/role :adr)
+    (:md/bytes 5460)
+    (:md/sha256 "155c38dc0f6dc6d9e08501551e766d5b7e3b4494a7d92b671512f40c076d3c12"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "docs/adr/0003-ai-datacenter-business-lane.md")
+    (:md/role :adr)
+    (:md/bytes 1094)
+    (:md/sha256 "9c65d8e6d57b789770f1b2956ed60c9afb69715a306a221f8ca4387886a8b92f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "docs/adr/0003-open-business-rename.md")
+    (:md/role :adr)
+    (:md/bytes 1361)
+    (:md/sha256 "0e67216ac15c6fc6ef396883f48c35e7e02d8b8b29aed4ce5faabda0b5b1f3d8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "docs/ai-datacenter-architecture.md")
+    (:md/role :spec)
+    (:md/bytes 3302)
+    (:md/sha256 "e2575b793fbddf3ebcadffc5d1886b8d565727524eb5c37e19641538fe57bdf2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "docs/ai-datacenter-implementation-checklist.md")
+    (:md/role :doc)
+    (:md/bytes 1293)
+    (:md/sha256 "6360e20b8fb09f209ebd7eca63e4aae5df20f8eb3cde138c0a4886281fd35b59"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "docs/api/ai-datacenter-api.md")
+    (:md/role :doc)
+    (:md/bytes 2240)
+    (:md/sha256 "2814cdfc6cddf59f303ed36764302b45d34ddc5977d36d816cf1f6bb341acf58"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "docs/business-model.md")
+    (:md/role :doc)
+    (:md/bytes 7126)
+    (:md/sha256 "4831ded62d0b61122b5fc7cdf612ec5d5cd0c5c73fb8bf4dcb32a7325db72a2c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "docs/contracts/01-master-services-agreement.md")
+    (:md/role :doc)
+    (:md/bytes 2737)
+    (:md/sha256 "26163cc0cdda6e91fe0d8e2bf71cc995017904e70b949fa018b5386f19f89f6e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "docs/contracts/02-equipment-purchase-order.md")
+    (:md/role :doc)
+    (:md/bytes 1042)
+    (:md/sha256 "824133bb3b8240d5a0911a8ec2909e742d5d7d80cd0241966eadfff5a61d973d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-18
+    (:md/path "docs/contracts/03-hosting-operations-schedule.md")
+    (:md/role :doc)
+    (:md/bytes 816)
+    (:md/sha256 "a8947529b60458df5d24f9f427af124815260a4975d3263695fc01a7e7ecbee1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-19
+    (:md/path "docs/contracts/04-service-level-schedule.md")
+    (:md/role :doc)
+    (:md/bytes 665)
+    (:md/sha256 "b3a26c184425271b364ba7c858628d0b12cbdfdbfb92b3a24f52d420422230bf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-20
+    (:md/path "docs/contracts/05-data-security-schedule.md")
+    (:md/role :doc)
+    (:md/bytes 879)
+    (:md/sha256 "be3e9af9d7e52a1389364433a478baba8b23c3f869702add913cc2a0bd8db1e6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-21
+    (:md/path "docs/contracts/06-acceptance-certificate.md")
+    (:md/role :doc)
+    (:md/bytes 652)
+    (:md/sha256 "f41412bc8e7b6d8f32179386c94744a60c3ed43adfa190705f440ed932358362"))
+
+  (instance :gov/DocumentationArtifact :md/doc-22
+    (:md/path "docs/contracts/07-international-rider.md")
+    (:md/role :doc)
+    (:md/bytes 1163)
+    (:md/sha256 "28fdfd6d0f48541a42ed12f79613a7ac800924d66e320fdfb68996e6ead4b980"))
+
+  (instance :gov/DocumentationArtifact :md/doc-23
+    (:md/path "docs/contracts/README.md")
+    (:md/role :readme)
+    (:md/bytes 998)
+    (:md/sha256 "4e8838202e7509f104da3118d88a0fd608a705558bf3e1c5e813e604717bcbfc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-24
+    (:md/path "docs/integrations/cloud-itonami-effects.md")
+    (:md/role :doc)
+    (:md/bytes 1379)
+    (:md/sha256 "e0fdaddfd5946636af83dd4c2fc03c2c8bfea8eff7304e6609ed5b40eb798774"))
+
+  (instance :gov/DocumentationArtifact :md/doc-25
+    (:md/path "docs/integrations/purchase-order-erp.md")
+    (:md/role :doc)
+    (:md/bytes 1039)
+    (:md/sha256 "95903d113f42669d355433b0e06b4cda30255daabbe2c1244847d09ee7498b4e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-26
+    (:md/path "docs/international/README.md")
+    (:md/role :readme)
+    (:md/bytes 2184)
+    (:md/sha256 "3dac6e96e3b474c1701d66c31db3780e7f3acb917d3d899ffe7ed7659c74c3bc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-27
+    (:md/path "docs/international/gap-analysis.md")
+    (:md/role :doc)
+    (:md/bytes 2079)
+    (:md/sha256 "2067b430e9905b1321732acc7c464cc656c5b208d098f3700baba0a18b12c264"))
+
+  (instance :gov/DocumentationArtifact :md/doc-28
+    (:md/path "docs/operator-guide.md")
+    (:md/role :doc)
+    (:md/bytes 2235)
+    (:md/sha256 "b205303ffec9e0f325f63855e191241b701a1886deaae80f5b8f6f8dd51d139e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-29
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 4018)
+    (:md/sha256 "3e8653effab035feefdb850e191608a709d2528de47099b43f1f5ba61f43ff72"))
+
+  (instance :gov/DocumentationArtifact :md/doc-30
+    (:md/path "docs/procurement/vendor-registry.md")
+    (:md/role :doc)
+    (:md/bytes 1210)
+    (:md/sha256 "ad55c3e2786612f030227a44189682abb8d3c89b9363f506a87dc377720c6825"))
+
+  (instance :gov/DocumentationArtifact :md/doc-31
+    (:md/path "wasm/README.md")
+    (:md/role :readme)
+    (:md/bytes 9588)
+    (:md/sha256 "165c189ed2e974991ac97635cfb39f1211d5867cb0b3365713479d2a146cc5be"))
+
+)

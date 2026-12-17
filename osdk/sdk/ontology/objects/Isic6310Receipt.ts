@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GpuAsset } from './GpuAsset.js';
+import type { Isic6310SchemeEntry } from './Isic6310SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComputeServiceAgreement {
+export namespace Isic6310Receipt {
   export type PropertyKeys =
-    | 'agreementId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hostingScheduleRef'
-    | 'isActive'
-    | 'serviceLevelTier'
-    | 'settlementPeriod'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly gpuAssets: GpuAsset.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6310SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgreementId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly agreementId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace ComputeServiceAgreement {
     /**
      *   property status: active
      *
-     *   display name: 'HostingScheduleRef'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hostingScheduleRef: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'ReceiptId'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ServiceLevelTier'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly serviceLevelTier: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementPeriod'
+     *   display name: 'RootCid'
      */
-    readonly settlementPeriod: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace ComputeServiceAgreement {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComputeServiceAgreement, ComputeServiceAgreement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6310Receipt, Isic6310Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComputeServiceAgreement.Props = keyof ComputeServiceAgreement.Props,
-  > = $Osdk.Instance<ComputeServiceAgreement, OPTIONS, K>;
+    K extends keyof Isic6310Receipt.Props = keyof Isic6310Receipt.Props,
+  > = $Osdk.Instance<Isic6310Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComputeServiceAgreement.Props = keyof ComputeServiceAgreement.Props,
+    K extends keyof Isic6310Receipt.Props = keyof Isic6310Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComputeServiceAgreement extends $ObjectTypeDefinition {
+export interface Isic6310Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComputeServiceAgreement';
-  primaryKeyApiName: 'agreementId';
+  apiName: 'Isic6310Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComputeServiceAgreement.ObjectSet;
-    props: ComputeServiceAgreement.Props;
-    linksType: ComputeServiceAgreement.Links;
-    strictProps: ComputeServiceAgreement.StrictProps;
-    requiredProps: 'agreementId';
-    apiName: 'ComputeServiceAgreement';
-    description: 'A contract governing compute-service operation including hosting schedules, service-level commitments and realised-period settlement terms.';
-    displayName: 'Compute Service Agreement';
+    objectSet: Isic6310Receipt.ObjectSet;
+    props: Isic6310Receipt.Props;
+    linksType: Isic6310Receipt.Links;
+    strictProps: Isic6310Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6310Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6310.';
+    displayName: 'ISIC-6310 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,30 @@ export interface ComputeServiceAgreement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gpuAssets: $ObjectMetadata.Link<GpuAsset, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6310SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'agreementId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AgreementId'
+       *   display name: 'CanonicalTargetId'
        */
-      agreementId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface ComputeServiceAgreement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HostingScheduleRef'
+       *   display name: 'OntologyVerificationState'
        */
-      hostingScheduleRef: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'ReceiptId'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceLevelTier'
+       *   display name: 'RepositoryAnchorId'
        */
-      serviceLevelTier: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementPeriod'
+       *   display name: 'RootCid'
        */
-      settlementPeriod: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface ComputeServiceAgreement extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ComputeServiceAgreement';
+    rid: 'ri.Isic6310Receipt';
     status: 'ACTIVE';
-    titleProperty: 'agreementId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComputeServiceAgreement = {
+export const Isic6310Receipt = {
   type: 'object',
-  apiName: 'ComputeServiceAgreement',
+  apiName: 'Isic6310Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'agreementId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComputeServiceAgreement',
+    rid: 'ri.Isic6310Receipt',
   },
-} satisfies ComputeServiceAgreement & { internalDoNotUseMetadata: { rid: string } } as ComputeServiceAgreement;
+} satisfies Isic6310Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6310Receipt;
