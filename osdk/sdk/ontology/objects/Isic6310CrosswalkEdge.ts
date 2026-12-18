@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementOrder } from './ProcurementOrder.js';
-import type { GpuAsset } from './GpuAsset.js';
+import type { Isic6310ConceptNode } from './Isic6310ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace VendorRegistryEntry {
+export namespace Isic6310CrosswalkEdge {
   export type PropertyKeys =
-    | 'certificationExpiry'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'jurisdictionCode'
-    | 'legalEntityName'
-    | 'orderId'
-    | 'supplyChainGateStatus'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vendorId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly gpuAssets: GpuAsset.ObjectSet;
-    readonly procurementOrders: $SingleLinkAccessor<ProcurementOrder>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6310ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificationExpiry'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationExpiry: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,33 +82,33 @@ export namespace VendorRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'MappingRelation'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalEntityName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly legalEntityName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly orderId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplyChainGateStatus'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly supplyChainGateStatus: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,44 +121,38 @@ export namespace VendorRegistryEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VendorId'
-     */
-    readonly vendorId: $PropType['string'];
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<VendorRegistryEntry, VendorRegistryEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6310CrosswalkEdge, Isic6310CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VendorRegistryEntry.Props = keyof VendorRegistryEntry.Props,
-  > = $Osdk.Instance<VendorRegistryEntry, OPTIONS, K>;
+    K extends keyof Isic6310CrosswalkEdge.Props = keyof Isic6310CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6310CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VendorRegistryEntry.Props = keyof VendorRegistryEntry.Props,
+    K extends keyof Isic6310CrosswalkEdge.Props = keyof Isic6310CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface VendorRegistryEntry extends $ObjectTypeDefinition {
+export interface Isic6310CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'VendorRegistryEntry';
-  primaryKeyApiName: 'vendorId';
+  apiName: 'Isic6310CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: VendorRegistryEntry.ObjectSet;
-    props: VendorRegistryEntry.Props;
-    linksType: VendorRegistryEntry.Links;
-    strictProps: VendorRegistryEntry.StrictProps;
-    requiredProps: 'vendorId';
-    apiName: 'VendorRegistryEntry';
-    description: 'A vetted supplier record in the public-source vendor seed, used for procurement qualification and international supply-chain gating.';
-    displayName: 'Vendor Registry Entry';
+    objectSet: Isic6310CrosswalkEdge.ObjectSet;
+    props: Isic6310CrosswalkEdge.Props;
+    linksType: Isic6310CrosswalkEdge.Links;
+    strictProps: Isic6310CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6310CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6310 concepts to external registries.';
+    displayName: 'ISIC-6310 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,42 @@ export interface VendorRegistryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gpuAssets: $ObjectMetadata.Link<GpuAsset, true>;
-      procurementOrders: $ObjectMetadata.Link<ProcurementOrder, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic6310ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'vendorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificationExpiry'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,33 +217,33 @@ export interface VendorRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'MappingRelation'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalEntityName'
+       *   display name: 'RepositoryAnchorId'
        */
-      legalEntityName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'TargetConceptCode'
        */
-      orderId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplyChainGateStatus'
+       *   display name: 'TargetSchemeCode'
        */
-      supplyChainGateStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,28 +256,22 @@ export interface VendorRegistryEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VendorId'
-       */
-      vendorId: $PropertyDef<'string', 'non-nullable', 'single'>;
     };
-    rid: 'ri.VendorRegistryEntry';
+    rid: 'ri.Isic6310CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'vendorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const VendorRegistryEntry = {
+export const Isic6310CrosswalkEdge = {
   type: 'object',
-  apiName: 'VendorRegistryEntry',
+  apiName: 'Isic6310CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'vendorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.VendorRegistryEntry',
+    rid: 'ri.Isic6310CrosswalkEdge',
   },
-} satisfies VendorRegistryEntry & { internalDoNotUseMetadata: { rid: string } } as VendorRegistryEntry;
+} satisfies Isic6310CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6310CrosswalkEdge;
