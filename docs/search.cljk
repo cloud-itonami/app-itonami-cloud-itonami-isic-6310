@@ -23,10 +23,9 @@
            :keywordize-keys true))
 
 
-;; dds-ext-card は jp-go-dds の layout 拡張(生成側の静的カードと同じ見た目)、
-;; tb-card は本ページ固有の中身の字送り。どちらも generate.cljs 側で定義済み。
+;; tb-card / tb-employee-card は generate.cljk 側で定義された AWAI-4144 表面トークンを使う。
 (defn- card [e]
-  [:div {:class "dds-ext-card tb-card"}
+  [:article {:class "tb-card tb-employee-card"}
    [:h3 (:name e)]
    [:div {:class "meta"} (:grade e) " · " (:dept e) " · 上長: " (:manager e)]
    [:div {:class "meta"} (:engagement e)]

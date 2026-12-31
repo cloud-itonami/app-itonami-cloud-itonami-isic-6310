@@ -112,4 +112,53 @@
 (assert! (.includes html "却下 → HOLD") "human rejection path visible")
 (assert! (.includes html "basis=[:approver-rejected]") "ledger has the rejection fact")
 
+;; standalone AWAI-4144 design tokens & accessibility checks
+(doseq [token ["--paper: #f6f3ec"
+               "--paper: #101918"
+               "--surface: #fffdf7"
+               "--surface: #1b2926"
+               "--ink: #172c29"
+               "--ink: #f0f5ee"
+               "--muted: #415e57"
+               "--muted: #b4c8bf"
+               "--action: #00655b"
+               "--action: #8ee0c5"
+               "--action-hover: #005047"
+               "--action-hover: #a9eedd"
+               "--on-action: #fffdf7"
+               "--on-action: #0d241d"
+               "--focus: #8e381e"
+               "--focus: #ffac84"
+               "--line: #71867e"
+               "--line: #899e94"
+               "--radius: .875rem"
+               "color-scheme: light dark"
+               "prefers-color-scheme: dark"
+               "prefers-reduced-motion: reduce"
+               "forced-colors: active"
+               ":focus-visible"
+               "3px solid var(--focus)"
+               "min-height: 44px"]]
+  (assert! (.includes html token) (str "AWAI-4144 token/a11y rule present: " token)))
+
+;; search card uses standalone tb-card
+(def search-src (fs/readFileSync "../docs/search.cljk" "utf8"))
+(assert! (.includes search-src "tb-card") "docs/search.cljk uses tb-card")
+(aset (get elements "q") "value" "")
+(aset (get elements "dept") "value" "")
+((get @listeners ["q" "input"]))
+(assert! (.includes (board-html) "tb-card") "rendered employee card uses tb-card")
+
+;; prohibition guard: legacy external design system identifiers absent
+;; (pieces concatenated so this guard itself produces zero literal scan hits)
+(doseq [forbidden [(str "jp-go-" "dds")
+                   (str "jp_go_" "dds")
+                   (str "dds" ".lock")
+                   (str "dds" ".css")
+                   (str "dads" "-")
+                   (str "dds-ext" "-")
+                   (str "jpGoDigital" "DesignSystem")]]
+  (assert! (not (.includes html forbidden)) (str "forbidden token absent from docs/index.html: " forbidden))
+  (assert! (not (.includes search-src forbidden)) (str "forbidden token absent from docs/search.cljk: " forbidden)))
+
 (println "verify_search: all assertions passed")
